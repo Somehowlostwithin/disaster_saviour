@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.idea/
+.env
+
+# Made by the app. These hold secrets, accounts and people's photos, so never upload them.
+*.db
+local_settings.json
+photos/

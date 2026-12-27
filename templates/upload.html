@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add photo - Disaster Saviour</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include "header.html" %}
+
+    <main class="narrow">
+        <form id="photo-form" novalidate>
+            <h1>Add a drone photo</h1>
+            <p id="ai-problem" class="message-error" hidden>The AI is not working right now, so photos cannot be checked. Look at your photos yourself until it is fixed.</p>
+            <p id="form-error" class="message-error" role="alert" hidden></p>
+
+            <div class="field">
+                <label for="photo">Photo</label>
+                <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+                <img id="preview" class="photo" alt="The photo you chose" hidden>
+            </div>
+
+            <div class="field">
+                <p class="field-title">Where was it taken?</p>
+                <p class="hint">If your photo has its own GPS position, you can skip this.</p>
+                {% include "pick_place.html" %}
+                <p class="field-title">Or click the exact spot on the map</p>
+                <div class="map" id="location-map"></div>
+                {% include "type_place.html" %}
+            </div>
+
+            <button class="button" id="check-button">Check photo</button>
+        </form>
+
+        <section class="result" id="result" tabindex="-1" hidden>
+            <div class="result-head">
+                <span class="zone-number" id="result-number"></span>
+                <h1 id="result-title"></h1>
+            </div>
+            <p id="result-found"></p>
+            <p id="result-note" hidden></p>
+            <canvas id="result-photo" class="photo" role="img" aria-label="Your photo with boxes around what the app found"></canvas>
+            <p>The AI can miss people or see damage that is not there. Look at the photo yourself before you decide.</p>
+            <div class="zone-actions">
+                <a class="button" href="{{ person.first_page }}">{{ 'See what to do now' if person.is_coordinator else 'Back to my job' }}</a>
+                <button type="button" class="button-plain" id="another-button">Add another photo</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/vendor/leaflet/leaflet.js"></script>
+    <script src="/static/common.js"></script>
+    <script src="/static/pick_place.js"></script>
+    <script src="/static/upload.js"></script>
+</body>
+</html>
